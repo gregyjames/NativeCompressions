@@ -12,8 +12,16 @@ namespace NativeCompressions.LZ4.Raw
 {
     public static unsafe partial class NativeMethods
     {
-        const string __DllName = "lz4";
 
+        #if WINDOWS
+            const string __DllName = "lz4";
+        #elif LINUX
+            const string __DllName = "liblz4";
+        #elif OSX
+            const string __DllName = "liblz4";
+        #else
+            const string __DllName = "lz4";
+        #endif
 
 
         [DllImport(__DllName, EntryPoint = "LZ4_versionNumber", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
